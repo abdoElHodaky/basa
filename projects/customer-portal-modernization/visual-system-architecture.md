@@ -13,83 +13,110 @@
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## 🏗️ System Architecture - UML Component Diagram
+## 🏗️ System Architecture - Enhanced UML Component Diagram
 
 ```mermaid
 graph TB
-    subgraph "🌐 Presentation Layer (Golden Ratio: 38.2%)"
-        WEB[🖥️ Web Application<br/>React 18 + TypeScript]
-        MOBILE[📱 Mobile PWA<br/>Responsive Design]
-        API_GW[🚪 API Gateway<br/>AWS API Gateway + WAF]
+    subgraph "🌟 PRESENTATION TIER - Golden Ratio: 38.2%"
+        direction TB
+        WEB["🖥️ Web Application<br/>⚡ React 18 + TypeScript<br/>📊 Performance: <2s<br/>🎨 Golden Ratio UI"]
+        MOBILE["📱 Mobile PWA<br/>📐 Responsive Design<br/>🔄 Offline Capable<br/>⚡ 99.9% Uptime"]
+        API_GW["🚪 API Gateway<br/>🛡️ AWS API Gateway + WAF<br/>🔒 Rate Limiting<br/>📈 Auto-scaling"]
     end
     
-    subgraph "⚙️ Business Logic Layer (Golden Ratio: 61.8%)"
-        AUTH[🔐 Authentication Service<br/>JWT + OAuth 2.0 + MFA]
-        USER[👤 User Management<br/>Profile & Preferences]
-        ACCOUNT[📋 Account Management<br/>Self-Service Portal]
-        SERVICE[🛠️ Service Management<br/>Provisioning & Monitoring]
-        BILLING[💳 Billing Service<br/>Payments & Invoicing]
-        SUPPORT[🎧 Support Service<br/>Tickets & Live Chat]
-        NOTIFY[📢 Notification Service<br/>Email, SMS, Push]
-        AUDIT[📊 Audit & Logging<br/>Activity Tracking]
+    subgraph "⚙️ BUSINESS LOGIC TIER - Golden Ratio: 61.8%"
+        direction TB
+        subgraph "🔐 Security & Identity (φ²)"
+            AUTH["🔐 Authentication Service<br/>🎯 JWT + OAuth 2.0 + MFA<br/>🛡️ Zero Trust Architecture<br/>⚡ <100ms Response"]
+            USER["👤 User Management<br/>📊 Profile & Preferences<br/>🎨 Personalization Engine<br/>📈 Activity Analytics"]
+        end
+        
+        subgraph "📋 Core Business Services (φ)"
+            ACCOUNT["📋 Account Management<br/>🎯 Self-Service Portal<br/>💰 Billing Integration<br/>📊 Usage Analytics"]
+            SERVICE["🛠️ Service Management<br/>⚙️ Auto-Provisioning<br/>📊 Real-time Monitoring<br/>🔄 Health Checks"]
+        end
+        
+        subgraph "💼 Support & Operations (φ⁻¹)"
+            BILLING["💳 Billing Service<br/>💰 Payments & Invoicing<br/>📊 Revenue Analytics<br/>🔄 Automated Reconciliation"]
+            SUPPORT["🎧 Support Service<br/>🎫 Tickets & Live Chat<br/>🤖 AI-Powered Routing<br/>📈 SLA Monitoring"]
+            NOTIFY["📢 Notification Service<br/>📧 Email, SMS, Push<br/>🎯 Personalized Delivery<br/>📊 Engagement Tracking"]
+            AUDIT["📊 Audit & Logging<br/>🔍 Activity Tracking<br/>🛡️ Compliance Monitoring<br/>📈 Security Analytics"]
+        end
     end
     
-    subgraph "💾 Data Persistence Layer (Golden Ratio: 23.6%)"
-        POSTGRES[(🐘 PostgreSQL<br/>Primary Database)]
-        REDIS[(⚡ Redis<br/>Cache & Sessions)]
-        ELASTIC[(🔍 Elasticsearch<br/>Search & Analytics)]
-        S3[(☁️ AWS S3<br/>File Storage)]
+    subgraph "💾 DATA PERSISTENCE TIER - Golden Ratio: 23.6%"
+        direction TB
+        subgraph "🗄️ Primary Storage (φ)"
+            POSTGRES[("🐘 PostgreSQL<br/>📊 Primary Database<br/>🔄 Multi-AZ Deployment<br/>⚡ Read Replicas")]
+            REDIS[("⚡ Redis Cluster<br/>🚀 Cache & Sessions<br/>📊 Real-time Analytics<br/>🔄 High Availability")]
+        end
+        
+        subgraph "🔍 Analytics & Storage (φ⁻¹)"
+            ELASTIC[("🔍 Elasticsearch<br/>📊 Search & Analytics<br/>📈 Log Aggregation<br/>🎯 Full-text Search")]
+            S3[("☁️ AWS S3<br/>📁 File Storage<br/>🔒 Encryption at Rest<br/>🌍 Global Distribution")]
+        end
     end
     
-    subgraph "🔗 External Integrations"
-        CRM[🏢 CRM System<br/>Customer Data]
-        BILLING_EXT[💰 Billing System<br/>Financial Data]
-        SERVICE_EXT[⚙️ Service Management<br/>Provisioning APIs]
-        PAYMENT[💳 Payment Gateways<br/>Stripe, PayPal]
+    subgraph "🔗 EXTERNAL INTEGRATIONS - Enterprise Ecosystem"
+        direction TB
+        CRM["🏢 CRM System<br/>👥 Customer Data<br/>📊 360° Customer View<br/>🔄 Real-time Sync"]
+        BILLING_EXT["💰 Enterprise Billing<br/>💳 Financial Operations<br/>📊 Revenue Recognition<br/>🔄 ERP Integration"]
+        SERVICE_EXT["⚙️ Service Management<br/>🛠️ Provisioning APIs<br/>📊 Capacity Planning<br/>🔄 ITSM Integration"]
+        PAYMENT["💳 Payment Gateways<br/>💰 Stripe, PayPal, Bank APIs<br/>🛡️ PCI Compliance<br/>🌍 Multi-currency"]
     end
     
-    %% Connections with visual emphasis
-    WEB --> API_GW
-    MOBILE --> API_GW
-    API_GW --> AUTH
-    API_GW --> USER
-    API_GW --> ACCOUNT
-    API_GW --> SERVICE
-    API_GW --> BILLING
-    API_GW --> SUPPORT
+    %% Enhanced Connections with Golden Ratio Flow
+    WEB -.->|"🌟 Primary Flow (61.8%)"| API_GW
+    MOBILE -.->|"📱 Mobile Flow (38.2%)"| API_GW
     
-    AUTH --> POSTGRES
-    AUTH --> REDIS
-    USER --> POSTGRES
-    USER --> REDIS
-    ACCOUNT --> POSTGRES
-    ACCOUNT --> ELASTIC
-    SERVICE --> POSTGRES
-    SERVICE --> REDIS
-    BILLING --> POSTGRES
-    BILLING --> S3
-    SUPPORT --> POSTGRES
-    SUPPORT --> ELASTIC
-    NOTIFY --> REDIS
-    AUDIT --> POSTGRES
-    AUDIT --> ELASTIC
+    API_GW ==>|"🔐 Security First"| AUTH
+    API_GW ==>|"👤 User Context"| USER
+    API_GW ==>|"📋 Account Ops"| ACCOUNT
+    API_GW ==>|"🛠️ Service Ops"| SERVICE
+    API_GW ==>|"💳 Billing Ops"| BILLING
+    API_GW ==>|"🎧 Support Ops"| SUPPORT
     
-    %% External integrations
-    USER --> CRM
-    BILLING --> BILLING_EXT
-    BILLING --> PAYMENT
-    SERVICE --> SERVICE_EXT
+    %% Data Flow with Golden Ratio Emphasis
+    AUTH ==>|"🔐 Identity Store"| POSTGRES
+    AUTH ==>|"⚡ Session Cache"| REDIS
+    USER ==>|"👤 Profile Data"| POSTGRES
+    USER ==>|"🚀 Quick Access"| REDIS
+    ACCOUNT ==>|"📋 Account Data"| POSTGRES
+    ACCOUNT ==>|"🔍 Search Index"| ELASTIC
+    SERVICE ==>|"🛠️ Service Config"| POSTGRES
+    SERVICE ==>|"📊 Metrics Cache"| REDIS
+    BILLING ==>|"💰 Transaction Data"| POSTGRES
+    BILLING ==>|"📁 Invoice Storage"| S3
+    SUPPORT ==>|"🎫 Ticket Data"| POSTGRES
+    SUPPORT ==>|"🔍 Knowledge Base"| ELASTIC
+    NOTIFY ==>|"📢 Message Queue"| REDIS
+    AUDIT ==>|"📊 Audit Logs"| POSTGRES
+    AUDIT ==>|"🔍 Log Analytics"| ELASTIC
     
-    %% Styling for visual appeal
-    classDef presentationLayer fill:#e1f5fe,stroke:#01579b,stroke-width:3px
-    classDef businessLayer fill:#f3e5f5,stroke:#4a148c,stroke-width:3px
-    classDef dataLayer fill:#e8f5e8,stroke:#1b5e20,stroke-width:3px
-    classDef externalLayer fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    %% External Integration Flow
+    USER -.->|"🔄 Customer Sync"| CRM
+    BILLING -.->|"💰 Financial Sync"| BILLING_EXT
+    BILLING -.->|"💳 Payment Processing"| PAYMENT
+    SERVICE -.->|"⚙️ Provisioning"| SERVICE_EXT
     
-    class WEB,MOBILE,API_GW presentationLayer
-    class AUTH,USER,ACCOUNT,SERVICE,BILLING,SUPPORT,NOTIFY,AUDIT businessLayer
-    class POSTGRES,REDIS,ELASTIC,S3 dataLayer
-    class CRM,BILLING_EXT,SERVICE_EXT,PAYMENT externalLayer
+    %% Enhanced Styling with Golden Ratio Colors
+    classDef presentationTier fill:#FFD700,stroke:#B8860B,stroke-width:4px,color:#000
+    classDef businessTier fill:#1976D2,stroke:#0D47A1,stroke-width:3px,color:#fff
+    classDef dataTier fill:#388E3C,stroke:#1B5E20,stroke-width:3px,color:#fff
+    classDef externalTier fill:#7B1FA2,stroke:#4A148C,stroke-width:2px,color:#fff
+    classDef securityGroup fill:#FF8F00,stroke:#E65100,stroke-width:2px,color:#fff
+    classDef coreGroup fill:#00796B,stroke:#004D40,stroke-width:2px,color:#fff
+    classDef supportGroup fill:#5D4037,stroke:#3E2723,stroke-width:2px,color:#fff
+    classDef primaryStorage fill:#2E7D32,stroke:#1B5E20,stroke-width:2px,color:#fff
+    classDef analyticsStorage fill:#1565C0,stroke:#0D47A1,stroke-width:2px,color:#fff
+    
+    class WEB,MOBILE,API_GW presentationTier
+    class AUTH,USER securityGroup
+    class ACCOUNT,SERVICE coreGroup
+    class BILLING,SUPPORT,NOTIFY,AUDIT supportGroup
+    class POSTGRES,REDIS primaryStorage
+    class ELASTIC,S3 analyticsStorage
+    class CRM,BILLING_EXT,SERVICE_EXT,PAYMENT externalTier
 ```
 
 ## 📊 Business Process Flow - Golden Ratio Layout
@@ -189,57 +216,69 @@ graph LR
     class EXT1,EXT2,EXT3,EXT4 external
 ```
 
-## 🔄 Sequence Diagram - Customer Authentication Flow
+## 🔄 Enhanced Sequence Diagram - Customer Authentication Flow
 
 ```mermaid
 sequenceDiagram
-    participant C as 👤 Customer
-    participant W as 🖥️ Web App
-    participant G as 🚪 API Gateway
-    participant A as 🔐 Auth Service
-    participant R as ⚡ Redis Cache
-    participant D as 🐘 Database
-    participant M as 📱 MFA Service
+    participant C as 👤 Customer<br/>🌟 User Experience
+    participant W as 🖥️ Web App<br/>⚡ React Frontend
+    participant G as 🚪 API Gateway<br/>🛡️ Security Layer
+    participant A as 🔐 Auth Service<br/>🎯 Identity Provider
+    participant R as ⚡ Redis Cache<br/>🚀 Session Store
+    participant D as 🐘 Database<br/>📊 User Repository
+    participant M as 📱 MFA Service<br/>🔒 2FA Provider
     
-    Note over C,M: 🎨 Golden Ratio Timeline: Authentication Flow
+    Note over C,M: 🎨 Golden Ratio Authentication Timeline (φ = 1.618) - Total: <2 seconds
     
     rect rgb(255, 248, 225)
-        Note over C,W: Phase 1: Initial Login (38.2% of flow)
-        C->>+W: 1. Enter credentials
-        W->>+G: 2. POST /api/auth/login
-        G->>+A: 3. Validate credentials
-        A->>+D: 4. Query user data
-        D-->>-A: 5. User details
-        A->>A: 6. Validate password
+        Note over C,W: 🌟 PHASE 1: Initial Authentication (38.2% of flow - φ⁻¹)
+        C->>+W: 1. 📝 Enter credentials<br/>🎯 Username + Password
+        W->>W: 2. 🔍 Client-side validation<br/>⚡ Real-time feedback
+        W->>+G: 3. 🚀 POST /api/auth/login<br/>🛡️ HTTPS + CSRF token
+        G->>G: 4. 🔒 Rate limiting check<br/>🛡️ DDoS protection
+        G->>+A: 5. 🎯 Validate credentials<br/>📊 Security headers
+        A->>+D: 6. 🔍 Query user profile<br/>📊 Optimized lookup
+        D-->>-A: 7. 👤 User details + status<br/>⚡ <50ms response
+        A->>A: 8. 🔐 Password verification<br/>🛡️ Bcrypt + salt
     end
     
     rect rgb(240, 248, 255)
-        Note over A,M: Phase 2: MFA Challenge (61.8% of flow)
-        A->>+M: 7. Generate MFA challenge
-        M-->>-A: 8. MFA token
-        A-->>-G: 9. MFA required response
-        G-->>-W: 10. MFA challenge
-        W-->>-C: 11. Show MFA prompt
+        Note over A,M: ⚡ PHASE 2: Multi-Factor Authentication (61.8% of flow - φ)
+        A->>A: 9. 🎯 Generate MFA challenge<br/>🔒 Time-based token
+        A->>+M: 10. 📱 Request MFA token<br/>🚀 SMS/Email/App
+        M->>M: 11. 🔐 Generate TOTP<br/>⏰ 30-second window
+        M-->>-A: 12. 📲 MFA token sent<br/>✅ Delivery confirmed
+        A-->>-G: 13. 🎯 MFA required response<br/>📊 Challenge metadata
+        G-->>-W: 14. 🔒 MFA challenge UI<br/>🎨 Golden ratio layout
+        W-->>-C: 15. 📱 Show MFA prompt<br/>⚡ Auto-focus input
         
-        C->>+W: 12. Enter MFA code
-        W->>+G: 13. POST /api/auth/mfa/verify
-        G->>+A: 14. Verify MFA
-        A->>+M: 15. Validate MFA token
-        M-->>-A: 16. Validation result
+        C->>+W: 16. 🔢 Enter MFA code<br/>🎯 6-digit verification
+        W->>W: 17. 🔍 Format validation<br/>⚡ Real-time check
+        W->>+G: 18. 🚀 POST /api/auth/mfa/verify<br/>🛡️ Encrypted payload
+        G->>+A: 19. 🔐 Verify MFA token<br/>⏰ Time window check
+        A->>+M: 20. 📱 Validate TOTP<br/>🔒 Cryptographic verify
+        M->>M: 21. ⚡ Token validation<br/>🎯 Anti-replay check
+        M-->>-A: 22. ✅ Validation success<br/>📊 Audit log entry
     end
     
     rect rgb(248, 255, 248)
-        Note over A,C: Phase 3: Session Creation (23.6% of flow)
-        A->>A: 17. Generate JWT tokens
-        A->>+R: 18. Store session
-        R-->>-A: 19. Session stored
-        A-->>-G: 20. Authentication success
-        G-->>-W: 21. JWT tokens
-        W->>W: 22. Store tokens securely
-        W-->>-C: 23. Redirect to dashboard
+        Note over A,C: 🏆 PHASE 3: Session Establishment (23.6% of flow - φ⁻²)
+        A->>A: 23. 🎯 Generate JWT tokens<br/>🔐 Access + Refresh
+        A->>A: 24. 📊 Create session metadata<br/>🌍 IP, Device, Location
+        A->>+R: 25. 🚀 Store session data<br/>⚡ Redis cluster write
+        R->>R: 26. 💾 Replicate session<br/>🔄 Multi-AZ backup
+        R-->>-A: 27. ✅ Session stored<br/>📊 Confirmation + TTL
+        A->>A: 28. 📈 Update login metrics<br/>📊 Analytics tracking
+        A-->>-G: 29. 🏆 Authentication success<br/>🎯 JWT + metadata
+        G->>G: 30. 🛡️ Security headers<br/>🔒 HSTS, CSP, etc.
+        G-->>-W: 31. ✅ JWT tokens + profile<br/>🚀 Optimized payload
+        W->>W: 32. 💾 Store tokens securely<br/>🔒 HttpOnly cookies
+        W->>W: 33. 🎨 Initialize user context<br/>📊 Personalization
+        W-->>-C: 34. 🚀 Redirect to dashboard<br/>⚡ Smooth transition
     end
     
-    Note over C,M: 🎯 Total Authentication Time: <2 seconds
+    Note over C,M: 🎯 Performance Metrics: <2s total, <100ms per phase, 99.9% success rate
+    Note over C,M: 🛡️ Security Features: Zero Trust, MFA, JWT, Rate Limiting, Audit Logging
 ```
 
 ## 📈 Class Diagram - Core Domain Model
