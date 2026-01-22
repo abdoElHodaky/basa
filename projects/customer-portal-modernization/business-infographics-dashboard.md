@@ -74,22 +74,56 @@ xychart-beta
 
 ### 💎 Investment vs Returns (Golden Ratio Analysis)
 ```mermaid
-sankey-beta
-    title "💰 Investment Flow to Business Returns (φ-Distribution)"
+flowchart LR
+    subgraph "💵 INVESTMENT PHASE"
+        A["💵 Initial Investment<br/>$850K Total"]
+    end
     
-    "💵 Initial Investment ($850K)",850,"🏗️ Development Phase"
-    "🏗️ Development Phase",527,"👨‍💻 Engineering (61.8%)"
-    "🏗️ Development Phase",323,"📊 Analysis & Design (38.2%)"
+    subgraph "🏗️ DEVELOPMENT ALLOCATION (φ-Distribution)"
+        B["👨‍💻 Engineering<br/>$527K (61.8%)"]
+        C["📊 Analysis & Design<br/>$323K (38.2%)"]
+    end
     
-    "👨‍💻 Engineering (61.8%)",325,"🖥️ Frontend Development"
-    "👨‍💻 Engineering (61.8%)",202,"⚙️ Backend Services"
-    "📊 Analysis & Design (38.2%)",200,"📋 Business Analysis"
-    "📊 Analysis & Design (38.2%)",123,"🎨 UX/UI Design"
+    subgraph "⚙️ IMPLEMENTATION AREAS"
+        D["🖥️ Frontend Development<br/>React + TypeScript"]
+        E["⚡ Backend Services<br/>Node.js + APIs"]
+        F["📋 Business Analysis<br/>Requirements & Process"]
+        G["🎨 UX/UI Design<br/>Golden Ratio Layouts"]
+    end
     
-    "🖥️ Frontend Development",1950,"💰 Revenue Growth ($5.4M)"
-    "⚙️ Backend Services",1200,"💡 Cost Savings ($950K)"
-    "📋 Business Analysis",800,"⚡ Efficiency Gains ($300K)"
-    "🎨 UX/UI Design",500,"🛡️ Risk Mitigation ($200K)"
+    subgraph "💰 BUSINESS RETURNS (φ²-Distribution)"
+        H["🚀 Revenue Growth<br/>+$5.4M Annual (φ²)"]
+        I["💡 Cost Savings<br/>+$950K Annual (φ)"]
+        J["⚡ Efficiency Gains<br/>+$300K Annual (φ⁻¹)"]
+        K["🛡️ Risk Mitigation<br/>+$200K Annual (φ⁻²)"]
+    end
+    
+    %% Investment Flow
+    A --> B
+    A --> C
+    
+    %% Development Allocation
+    B --> D
+    B --> E
+    C --> F
+    C --> G
+    
+    %% Returns Generation
+    D --> H
+    E --> I
+    F --> J
+    G --> K
+    
+    %% Styling
+    classDef investment fill:#FFD700,stroke:#B8860B,stroke-width:3px,color:#000
+    classDef development fill:#1976D2,stroke:#0D47A1,stroke-width:2px,color:#fff
+    classDef implementation fill:#388E3C,stroke:#1B5E20,stroke-width:2px,color:#fff
+    classDef returns fill:#7B1FA2,stroke:#4A148C,stroke-width:3px,color:#fff
+    
+    class A investment
+    class B,C development
+    class D,E,F,G implementation
+    class H,I,J,K returns
 ```
 
 ## 🎯 Enhanced Performance Metrics Heatmap
@@ -131,29 +165,92 @@ gitgraph
 ## 🏗️ System Architecture Layers (φ-Based Hierarchy)
 
 ```mermaid
-sankey-beta
-    title "🏛️ System Architecture Data Flow (Golden Ratio Distribution)"
+flowchart TD
+    subgraph "👥 USER LAYER"
+        U1["🌐 Web Users<br/>Desktop & Mobile"]
+        U2["📱 Mobile App Users<br/>iOS & Android"]
+        U3["🔗 API Consumers<br/>Third-party Integrations"]
+    end
     
-    Users,100,Presentation Layer
-    Presentation Layer,62,Business Logic
-    Presentation Layer,38,API Gateway
+    subgraph "🌟 PRESENTATION LAYER (38.2% - φ⁻¹)"
+        P1["🖥️ Web Application<br/>React 18 + TypeScript<br/>Golden Ratio UI"]
+        P2["📱 Mobile PWA<br/>Responsive Design<br/>Offline Capable"]
+        P3["🚪 API Gateway<br/>AWS Gateway + WAF<br/>Rate Limiting"]
+    end
     
-    Business Logic,38,Authentication
-    Business Logic,24,User Management
-    Business Logic,15,Service Management
-    Business Logic,9,Billing Service
-    Business Logic,6,Support Service
+    subgraph "⚙️ BUSINESS LOGIC LAYER (61.8% - φ)"
+        subgraph "🔐 Security Services (φ²)"
+            B1["🔐 Authentication<br/>JWT + OAuth 2.0<br/>Zero Trust"]
+            B2["👤 User Management<br/>Profile & Preferences<br/>RBAC"]
+        end
+        
+        subgraph "📋 Core Services (φ)"
+            B3["📋 Account Management<br/>Self-Service Portal<br/>Billing Integration"]
+            B4["🛠️ Service Management<br/>Auto-Provisioning<br/>Health Monitoring"]
+        end
+        
+        subgraph "💼 Support Services (φ⁻¹)"
+            B5["💳 Billing Service<br/>Payments & Invoicing<br/>Revenue Analytics"]
+            B6["🎧 Support Service<br/>Tickets & Live Chat<br/>AI Routing"]
+        end
+    end
     
-    Authentication,20,Database
-    User Management,15,Database
-    Service Management,10,Database
-    Billing Service,8,Database
-    Support Service,5,Database
+    subgraph "💾 DATA LAYER (23.6% - φ⁻²)"
+        subgraph "🗄️ Primary Storage"
+            D1[("🐘 PostgreSQL<br/>Primary Database<br/>Multi-AZ")]
+            D2[("⚡ Redis Cluster<br/>Cache & Sessions<br/>High Availability")]
+        end
+        
+        subgraph "🔍 Analytics Storage"
+            D3[("🔍 Elasticsearch<br/>Search & Analytics<br/>Log Aggregation")]
+            D4[("☁️ AWS S3<br/>File Storage<br/>Global CDN")]
+        end
+    end
     
-    Database,35,PostgreSQL
-    Database,23,Redis Cache
-    Database,14,Elasticsearch
-    Database,8,S3 Storage
+    %% User Connections
+    U1 --> P1
+    U2 --> P2
+    U3 --> P3
+    
+    %% Presentation to Business Logic
+    P1 --> B1
+    P2 --> B1
+    P3 --> B1
+    P1 --> B2
+    P2 --> B2
+    P3 --> B3
+    P3 --> B4
+    P3 --> B5
+    P3 --> B6
+    
+    %% Business Logic to Data
+    B1 --> D1
+    B1 --> D2
+    B2 --> D1
+    B2 --> D2
+    B3 --> D1
+    B3 --> D3
+    B4 --> D1
+    B4 --> D2
+    B5 --> D1
+    B5 --> D4
+    B6 --> D1
+    B6 --> D3
+    
+    %% Styling
+    classDef users fill:#E8F5E8,stroke:#2E7D32,stroke-width:2px,color:#000
+    classDef presentation fill:#FFD700,stroke:#B8860B,stroke-width:3px,color:#000
+    classDef security fill:#FF8F00,stroke:#E65100,stroke-width:2px,color:#fff
+    classDef core fill:#1976D2,stroke:#0D47A1,stroke-width:2px,color:#fff
+    classDef support fill:#7B1FA2,stroke:#4A148C,stroke-width:2px,color:#fff
+    classDef data fill:#388E3C,stroke:#1B5E20,stroke-width:2px,color:#fff
+    
+    class U1,U2,U3 users
+    class P1,P2,P3 presentation
+    class B1,B2 security
+    class B3,B4 core
+    class B5,B6 support
+    class D1,D2,D3,D4 data
 ```
 
 ## 📊 Risk Assessment Radar Chart
@@ -196,27 +293,29 @@ journey
         Resolve Issues: 4: Support
 ```
 
-## 📈 Technology Stack Comparison Matrix
+## 📈 Enhanced Technology Stack Comparison Matrix
 
 ```mermaid
 quadrantChart
-    title 🔧 Technology Selection Matrix (Performance vs Complexity)
-    x-axis Low Complexity --> High Complexity
-    y-axis Low Performance --> High Performance
+    title 🔧 Technology Selection Matrix - Performance vs Complexity (φ-Optimized)
+    x-axis "🔹 Low Complexity" --> "🔸 High Complexity"
+    y-axis "🔹 Low Performance" --> "🔸 High Performance"
     
-    quadrant-1 High Performance, High Complexity
-    quadrant-2 High Performance, Low Complexity
-    quadrant-3 Low Performance, Low Complexity  
-    quadrant-4 Low Performance, High Complexity
+    quadrant-1 "🏆 HIGH PERFORMANCE<br/>HIGH COMPLEXITY<br/>φ² Priority (61.8%)<br/>🎯 Core Technologies"
+    quadrant-2 "⚡ HIGH PERFORMANCE<br/>LOW COMPLEXITY<br/>φ Priority (38.2%)<br/>🚀 Quick Wins"
+    quadrant-3 "📊 LOW PERFORMANCE<br/>LOW COMPLEXITY<br/>φ⁻¹ Priority (23.6%)<br/>🛠️ Utility Tools"
+    quadrant-4 "⚠️ LOW PERFORMANCE<br/>HIGH COMPLEXITY<br/>φ⁻² Priority (14.6%)<br/>🚫 Avoid Zone"
     
-    React 18: [0.3, 0.9]
-    Node.js: [0.4, 0.8]
-    PostgreSQL: [0.6, 0.9]
-    Redis: [0.2, 0.9]
-    Elasticsearch: [0.7, 0.8]
-    AWS ECS: [0.5, 0.8]
-    TypeScript: [0.4, 0.7]
-    Express.js: [0.3, 0.7]
+    "⚡ React 18": [0.35, 0.92]
+    "🚀 Node.js": [0.42, 0.85]
+    "🐘 PostgreSQL": [0.65, 0.95]
+    "⚡ Redis": [0.25, 0.90]
+    "🔍 Elasticsearch": [0.75, 0.82]
+    "☁️ AWS ECS": [0.55, 0.85]
+    "📝 TypeScript": [0.45, 0.75]
+    "🌐 Express.js": [0.32, 0.72]
+    "🛡️ JWT": [0.28, 0.88]
+    "📊 Mermaid": [0.38, 0.68]
 ```
 
 ## 🎯 Business Value Waterfall Chart

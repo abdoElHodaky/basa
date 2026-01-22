@@ -281,11 +281,12 @@ sequenceDiagram
     Note over C,M: 🛡️ Security Features: Zero Trust, MFA, JWT, Rate Limiting, Audit Logging
 ```
 
-## 📈 Class Diagram - Core Domain Model
+## 📈 Enhanced Class Diagram - Core Domain Model (Golden Ratio Design)
 
 ```mermaid
 classDiagram
     class Customer {
+        <<🏆 Primary Entity - φ²>>
         +UUID id
         +String email
         +String firstName
@@ -295,13 +296,17 @@ classDiagram
         +DateTime createdAt
         +DateTime updatedAt
         +CustomerStatus status
+        +CustomerMetrics metrics
         +authenticate()
         +updateProfile()
         +getServices()
         +getBillingHistory()
+        +calculateLifetimeValue()
+        +getEngagementScore()
     }
     
     class Account {
+        <<⚡ Core Entity - φ>>
         +UUID id
         +UUID customerId
         +String accountNumber
@@ -310,14 +315,18 @@ classDiagram
         +DateTime createdAt
         +List~Service~ services
         +BillingInfo billingInfo
+        +AccountMetrics metrics
         +activate()
         +suspend()
         +terminate()
         +addService()
         +removeService()
+        +calculateMonthlyRevenue()
+        +getHealthScore()
     }
     
     class Service {
+        <<🛠️ Business Entity - φ⁻¹>>
         +UUID id
         +UUID accountId
         +String serviceType
@@ -326,14 +335,18 @@ classDiagram
         +DateTime provisionedAt
         +Map~String,Object~ configuration
         +UsageMetrics usage
+        +ServiceHealth health
         +provision()
         +configure()
         +monitor()
         +suspend()
         +terminate()
+        +calculateUsageCost()
+        +getPerformanceMetrics()
     }
     
     class Invoice {
+        <<💰 Financial Entity - φ⁻¹>>
         +UUID id
         +UUID accountId
         +String invoiceNumber
@@ -343,13 +356,17 @@ classDiagram
         +Date dueDate
         +List~LineItem~ lineItems
         +DateTime createdAt
+        +PaymentHistory payments
         +generate()
         +send()
         +markPaid()
         +dispute()
+        +calculateTax()
+        +applyDiscounts()
     }
     
     class Payment {
+        <<💳 Transaction Entity - φ⁻²>>
         +UUID id
         +UUID invoiceId
         +Decimal amount
@@ -357,14 +374,19 @@ classDiagram
         +PaymentStatus status
         +DateTime processedAt
         +String transactionId
+        +SecurityInfo security
         +process()
         +refund()
         +verify()
+        +encrypt()
+        +auditTrail()
     }
     
     class SupportTicket {
+        <<🎧 Support Entity - φ⁻²>>
         +UUID id
         +UUID customerId
+        +String ticketNumber
         +String subject
         +String description
         +TicketPriority priority
@@ -373,28 +395,55 @@ classDiagram
         +DateTime createdAt
         +DateTime resolvedAt
         +List~Comment~ comments
+        +SLAMetrics sla
         +create()
         +assign()
         +resolve()
         +escalate()
+        +calculateResolutionTime()
+        +updateSLA()
     }
     
-    %% Relationships (Golden Ratio: 1:1.618)
-    Customer ||--o{ Account : "owns"
-    Account ||--o{ Service : "contains"
-    Account ||--o{ Invoice : "receives"
-    Invoice ||--o{ Payment : "paid by"
-    Customer ||--o{ SupportTicket : "creates"
-    Service ||--o{ SupportTicket : "relates to"
+    class Analytics {
+        <<📊 Metrics Entity - φ⁻³>>
+        +UUID id
+        +String entityType
+        +UUID entityId
+        +Map~String,Number~ metrics
+        +DateTime timestamp
+        +String period
+        +MetricType type
+        +calculateROI()
+        +generateReport()
+        +trackKPI()
+        +predictTrends()
+    }
     
-    %% Styling for visual hierarchy
-    classDef primaryEntity fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
-    classDef secondaryEntity fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    classDef supportEntity fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    %% Golden Ratio Relationships (1:φ emphasis)
+    Customer ||--o{ Account : "owns (1:1.618 ratio)"
+    Account ||--o{ Service : "contains (1:1.618 ratio)"
+    Account ||--o{ Invoice : "receives (1:1.618 ratio)"
+    Invoice ||--o{ Payment : "paid by (1:1 ratio)"
+    Customer ||--o{ SupportTicket : "creates (1:1.618 ratio)"
+    Service ||--o{ SupportTicket : "relates to (1:1 ratio)"
+    Customer ||--o{ Analytics : "tracks metrics"
+    Account ||--o{ Analytics : "measures performance"
+    Service ||--o{ Analytics : "monitors usage"
     
-    class Customer,Account primaryEntity
-    class Service,Invoice,Payment secondaryEntity
-    class SupportTicket supportEntity
+    %% Enhanced Golden Ratio Styling
+    classDef primaryEntity fill:#FFD700,stroke:#B8860B,stroke-width:4px,color:#000,font-weight:bold
+    classDef coreEntity fill:#1976D2,stroke:#0D47A1,stroke-width:3px,color:#fff,font-weight:bold
+    classDef businessEntity fill:#388E3C,stroke:#1B5E20,stroke-width:2px,color:#fff
+    classDef financialEntity fill:#7B1FA2,stroke:#4A148C,stroke-width:2px,color:#fff
+    classDef supportEntity fill:#FF8F00,stroke:#E65100,stroke-width:2px,color:#fff
+    classDef analyticsEntity fill:#795548,stroke:#3E2723,stroke-width:1px,color:#fff
+    
+    class Customer primaryEntity
+    class Account coreEntity
+    class Service businessEntity
+    class Invoice financialEntity
+    class Payment,SupportTicket supportEntity
+    class Analytics analyticsEntity
 ```
 
 ## 🔄 State Diagram - Service Lifecycle
