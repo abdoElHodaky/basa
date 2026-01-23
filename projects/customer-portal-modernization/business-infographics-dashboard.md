@@ -169,7 +169,7 @@ flowchart LR
 ## 🎯 Enhanced Performance Metrics Heatmap
 
 ```mermaid
-gitgraph
+gitGraph
     commit id: "🚀 Project Initiation<br/>Golden Ratio Planning"
     
     branch "🎯 performance-optimization"
