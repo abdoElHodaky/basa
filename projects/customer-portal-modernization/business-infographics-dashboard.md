@@ -82,6 +82,7 @@ pie title "💰 Annual Business Value Distribution ($6.35M Total) - Golden Ratio
 ```
 
 ### 📈 Enhanced ROI Timeline Projection
+```mermaid
 flowchart LR
     subgraph "📊 3-Year ROI Projection - Golden Ratio Growth Pattern (φ = 1.618)"
         A["🚀 Project Start<br/>ROI: 0%<br/>Target: 0%"]
