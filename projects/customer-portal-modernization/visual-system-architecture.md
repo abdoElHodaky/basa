@@ -424,15 +424,6 @@ classDiagram
     Analytics "1" --> "*" Payment : analyzes
     Analytics "1" --> "*" SupportTicket : analyzes
     
-    
-
-    
-    class Customer primaryEntity
-    class Account coreEntity
-    class Service businessEntity
-    class Invoice financialEntity
-    class Payment,SupportTicket supportEntity
-    class Analytics analyticsEntity
 ```
 
 ## 🔄 State Diagram - Service Lifecycle
