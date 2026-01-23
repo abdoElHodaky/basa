@@ -412,28 +412,48 @@ Top 3 Risks Requiring Attention:
 ### 🎯 Risk Heat Map Matrix (φ-Based Prioritization)
 
 ```mermaid
-quadrantChart
-    title 🛡️ Risk Impact vs Probability Matrix (φ = 1.618 Distribution)
-    x-axis "🔹 Low Probability" --> "🔸 High Probability"
-    y-axis "🔹 Low Impact" --> "🔸 High Impact"
+graph TB
+    subgraph "🛡️ RISK IMPACT vs PROBABILITY MATRIX (φ = 1.618 Distribution)"
+        subgraph "🚨 CRITICAL RISKS - High Impact, High Probability (φ² Priority - 61.8%)"
+            CR1["🔗 Legacy Integration<br/>Impact: 92% | Probability: 85%<br/>🚨 Immediate Action Required"]
+            CR2["⚡ Performance Issues<br/>Impact: 88% | Probability: 75%<br/>🚨 High Priority"]
+            CR3["👥 Resource Availability<br/>Impact: 85% | Probability: 65%<br/>🚨 Critical Resource Risk"]
+        end
+        
+        subgraph "⚠️ MONITOR CLOSELY - High Impact, Low Probability (φ Priority - 38.2%)"
+            MC1["🔒 Security Vulnerabilities<br/>Impact: 95% | Probability: 45%<br/>⚠️ Security Focus"]
+            MC2["🏢 Vendor Dependencies<br/>Impact: 82% | Probability: 35%<br/>⚠️ External Risk"]
+            MC3["📊 Data Migration<br/>Impact: 75% | Probability: 48%<br/>⚠️ Technical Challenge"]
+        end
+        
+        subgraph "🔄 MANAGE ROUTINE - Low Impact, High Probability (φ⁻² Priority - 14.6%)"
+            MR1["📅 Timeline Delays<br/>Impact: 72% | Probability: 75%<br/>🔄 Schedule Management"]
+            MR2["📋 Scope Creep<br/>Impact: 65% | Probability: 68%<br/>🔄 Scope Control"]
+        end
+        
+        subgraph "👁️ WATCH LIST - Low Impact, Low Probability (φ⁻¹ Priority - 23.6%)"
+            WL1["💰 Budget Overrun<br/>Impact: 78% | Probability: 55%<br/>👁️ Financial Monitoring"]
+            WL2["🧪 Testing Challenges<br/>Impact: 55% | Probability: 58%<br/>👁️ Quality Assurance"]
+            WL3["👤 User Adoption<br/>Impact: 68% | Probability: 42%<br/>👁️ Change Management"]
+            WL4["🌐 External Dependencies<br/>Impact: 58% | Probability: 38%<br/>👁️ External Factors"]
+        end
+    end
     
-    quadrant-1 "🚨 CRITICAL RISKS<br/>High Impact, High Probability<br/>φ² Priority (61.8%)"
-    quadrant-2 "⚠️ MONITOR CLOSELY<br/>High Impact, Low Probability<br/>φ Priority (38.2%)"
-    quadrant-3 "👁️ WATCH LIST<br/>Low Impact, Low Probability<br/>φ⁻¹ Priority (23.6%)"
-    quadrant-4 "🔄 MANAGE ROUTINE<br/>Low Impact, High Probability<br/>φ⁻² Priority (14.6%)"
+    %% Risk Escalation Paths
+    WL1 -.->|"If Escalates"| MC1
+    WL2 -.->|"If Escalates"| CR2
+    MR1 -.->|"If Escalates"| CR1
     
-    "🔗 Legacy Integration": [0.85, 0.92]
-    "⚡ Performance Issues": [0.75, 0.88]
-    "👥 Resource Availability": [0.65, 0.85]
-    "🔒 Security Vulnerabilities": [0.45, 0.95]
-    "💰 Budget Overrun": [0.55, 0.78]
-    "📅 Timeline Delays": [0.75, 0.72]
-    "🏢 Vendor Dependencies": [0.35, 0.82]
-    "📋 Scope Creep": [0.68, 0.65]
-    "🧪 Testing Challenges": [0.58, 0.55]
-    "📊 Data Migration": [0.48, 0.75]
-    "👤 User Adoption": [0.42, 0.68]
-    "🌐 External Dependencies": [0.38, 0.58]
+    %% Golden Ratio Styling
+    classDef criticalRisk fill:#FF4444,stroke:#CC0000,stroke-width:4px,color:#fff
+    classDef monitorRisk fill:#FF8800,stroke:#CC6600,stroke-width:3px,color:#fff
+    classDef routineRisk fill:#FFD700,stroke:#B8860B,stroke-width:2px,color:#000
+    classDef watchRisk fill:#87CEEB,stroke:#4682B4,stroke-width:2px,color:#000
+    
+    class CR1,CR2,CR3 criticalRisk
+    class MC1,MC2,MC3 monitorRisk
+    class MR1,MR2 routineRisk
+    class WL1,WL2,WL3,WL4 watchRisk
 ```
 
 ### 🔥 Risk Severity Distribution (Golden Ratio Breakdown)
@@ -494,27 +514,95 @@ flowchart TD
 ### 🎯 Risk Category Radar Analysis (φ-Scaling)
 
 ```mermaid
-radar
-    title 🛡️ Risk Category Assessment (Golden Ratio Scaling)
-    x-axis "Risk Level" 0 --> 10
+graph TB
+    subgraph "🛡️ RISK CATEGORY ASSESSMENT (Golden Ratio Scaling)"
+        subgraph "🔧 TECHNICAL RISKS (φ² - 61.8%)"
+            TECH1["⚡ Performance<br/>Risk Level: 8/10<br/>🔴 High Risk"]
+            TECH2["🔗 Integration<br/>Risk Level: 7/10<br/>🔶 Medium-High"]
+            TECH3["💾 Data Migration<br/>Risk Level: 6/10<br/>🔶 Medium Risk"]
+        end
+        
+        subgraph "💼 BUSINESS RISKS (φ - 38.2%)"
+            BUS1["💰 Budget Control<br/>Risk Level: 8/10<br/>🔴 High Risk"]
+            BUS2["📈 ROI Achievement<br/>Risk Level: 7/10<br/>🔶 Medium-High"]
+            BUS3["👥 User Adoption<br/>Risk Level: 6/10<br/>🔶 Medium Risk"]
+        end
+        
+        subgraph "📅 PROJECT RISKS (φ⁻¹ - 23.6%)"
+            PROJ1["⏰ Timeline Delays<br/>Risk Level: 8/10<br/>🔴 High Risk"]
+            PROJ2["📋 Scope Creep<br/>Risk Level: 7/10<br/>🔶 Medium-High"]
+            PROJ3["🧑‍💻 Resource Availability<br/>Risk Level: 6/10<br/>🔶 Medium Risk"]
+        end
+        
+        subgraph "🌐 EXTERNAL RISKS (φ⁻² - 14.6%)"
+            EXT1["🏢 Vendor Dependencies<br/>Risk Level: 8/10<br/>🔴 High Risk"]
+            EXT2["📊 Market Changes<br/>Risk Level: 7/10<br/>🔶 Medium-High"]
+        end
+        
+        subgraph "🔒 SECURITY RISKS"
+            SEC1["🛡️ Data Protection<br/>Risk Level: 8/10<br/>🔴 High Risk"]
+            SEC2["🔐 Access Control<br/>Risk Level: 6/10<br/>🔶 Medium Risk"]
+        end
+    end
     
-    "🔧 Technical Risks": [8, 7, 6, 5, 4]
-    "💼 Business Risks": [6, 8, 7, 6, 5]
-    "📅 Project Risks": [7, 6, 8, 7, 6]
-    "🌐 External Risks": [4, 5, 6, 8, 7]
-    "🔒 Security Risks": [5, 4, 5, 6, 8]
+    %% Risk Interconnections
+    TECH1 -.->|"Impacts"| BUS1
+    BUS1 -.->|"Affects"| PROJ1
+    PROJ1 -.->|"Depends on"| EXT1
+    SEC1 -.->|"Critical for"| TECH1
+    
+    %% Golden Ratio Styling
+    classDef highRisk fill:#FF4444,stroke:#CC0000,stroke-width:3px,color:#fff
+    classDef mediumHighRisk fill:#FF8800,stroke:#CC6600,stroke-width:2px,color:#fff
+    classDef mediumRisk fill:#FFD700,stroke:#B8860B,stroke-width:2px,color:#000
+    
+    class TECH1,BUS1,PROJ1,EXT1,SEC1 highRisk
+    class TECH2,BUS2,PROJ2,EXT2 mediumHighRisk
+    class TECH3,BUS3,PROJ3,SEC2 mediumRisk
 ```
 
 ### 🚀 Risk Mitigation Success Timeline (φ-Progression)
 
 ```mermaid
-xychart-beta
-    title "📈 Risk Mitigation Progress - Golden Ratio Timeline (φ = 1.618)"
-    x-axis ["🚀 Project Start", "📋 Month 1", "⚙️ Month 2", "🔧 Month 3", "🎯 Month 4", "🏆 Month 5", "✅ Month 6"]
-    y-axis "Risk Score Reduction %" 0 --> 100
-    line "🛡️ Overall Risk Reduction" [0, 15, 35, 55, 70, 85, 95]
-    line "🎯 Target Reduction" [0, 20, 40, 60, 75, 90, 100]
-    line "🚨 Critical Risk Mitigation" [0, 25, 50, 70, 85, 95, 100]
+graph LR
+    subgraph "📈 RISK MITIGATION PROGRESS - Golden Ratio Timeline (φ = 1.618)"
+        START["🚀 Project Start<br/>Risk Score: 100%<br/>🎯 Baseline"]
+        M1["📋 Month 1<br/>Overall: 85% (-15%)<br/>Target: 80% (-20%)<br/>Critical: 75% (-25%)<br/>⚡ Early Wins"]
+        M2["⚙️ Month 2<br/>Overall: 65% (-35%)<br/>Target: 60% (-40%)<br/>Critical: 50% (-50%)<br/>🔧 Implementation"]
+        M3["🔧 Month 3<br/>Overall: 45% (-55%)<br/>Target: 40% (-60%)<br/>Critical: 30% (-70%)<br/>🎯 Mid-Point"]
+        M4["🎯 Month 4<br/>Overall: 30% (-70%)<br/>Target: 25% (-75%)<br/>Critical: 15% (-85%)<br/>📈 Acceleration"]
+        M5["🏆 Month 5<br/>Overall: 15% (-85%)<br/>Target: 10% (-90%)<br/>Critical: 5% (-95%)<br/>🚀 Near Complete"]
+        M6["✅ Month 6<br/>Overall: 5% (-95%)<br/>Target: 0% (-100%)<br/>Critical: 0% (-100%)<br/>🎉 Success"]
+    end
+    
+    %% Timeline Flow
+    START -->|"φ⁻² Phase (14.6%)"| M1
+    M1 -->|"φ⁻¹ Phase (23.6%)"| M2
+    M2 -->|"φ Phase (38.2%)"| M3
+    M3 -->|"φ² Phase (61.8%)"| M4
+    M4 -->|"Peak Efficiency"| M5
+    M5 -->|"Final Push"| M6
+    
+    %% Performance Indicators
+    START -.->|"Overall Risk Reduction"| M1
+    M1 -.->|"15% Reduction"| M2
+    M2 -.->|"35% Reduction"| M3
+    M3 -.->|"55% Reduction"| M4
+    M4 -.->|"70% Reduction"| M5
+    M5 -.->|"85% Reduction"| M6
+    
+    %% Golden Ratio Styling
+    classDef startPoint fill:#E8E8E8,stroke:#666666,stroke-width:2px,color:#000
+    classDef earlyPhase fill:#FFD700,stroke:#B8860B,stroke-width:2px,color:#000
+    classDef midPhase fill:#87CEEB,stroke:#4682B4,stroke-width:3px,color:#000
+    classDef latePhase fill:#32CD32,stroke:#228B22,stroke-width:3px,color:#000
+    classDef successPoint fill:#FF6B6B,stroke:#D63031,stroke-width:4px,color:#fff
+    
+    class START startPoint
+    class M1,M2 earlyPhase
+    class M3,M4 midPhase
+    class M5 latePhase
+    class M6 successPoint
 ```
 
 ### 🔄 Risk Response Strategy Matrix (Golden Ratio Distribution)
