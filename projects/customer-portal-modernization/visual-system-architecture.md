@@ -304,7 +304,6 @@ classDiagram
         +calculateLifetimeValue()
         +getEngagementScore()
     }
-    
     class Account {
         <<⚡ Core Entity - φ>>
         +UUID id
@@ -324,7 +323,6 @@ classDiagram
         +calculateMonthlyRevenue()
         +getHealthScore()
     }
-    
     class Service {
         <<🛠️ Business Entity - φ⁻¹>>
         +UUID id
@@ -344,7 +342,6 @@ classDiagram
         +calculateUsageCost()
         +getPerformanceMetrics()
     }
-    
     class Invoice {
         <<💰 Financial Entity - φ⁻¹>>
         +UUID id
@@ -364,7 +361,6 @@ classDiagram
         +calculateTax()
         +applyDiscounts()
     }
-    
     class Payment {
         <<💳 Transaction Entity - φ⁻²>>
         +UUID id
@@ -381,7 +377,6 @@ classDiagram
         +encrypt()
         +auditTrail()
     }
-    
     class SupportTicket {
         <<🎧 Support Entity - φ⁻²>>
         +UUID id
@@ -403,7 +398,6 @@ classDiagram
         +calculateResolutionTime()
         +updateSLA()
     }
-    
     class Analytics {
         <<📊 Metrics Entity - φ⁻³>>
         +UUID id
@@ -418,25 +412,20 @@ classDiagram
         +trackKPI()
         +predictTrends()
     }
+    Customer "1" --> "*" Account : owns
+    Account "1" --> "*" Service : contains
+    Account "1" --> "*" Invoice : generates
+    Invoice "1" --> "*" Payment : receives
+    Customer "1" --> "*" SupportTicket : creates
+    Analytics "1" --> "*" Customer : analyzes
+    Analytics "1" --> "*" Account : analyzes
+    Analytics "1" --> "*" Service : analyzes
+    Analytics "1" --> "*" Invoice : analyzes
+    Analytics "1" --> "*" Payment : analyzes
+    Analytics "1" --> "*" SupportTicket : analyzes
     
-    %% Golden Ratio Relationships (1:φ emphasis)
-    Customer ||--o{ Account : "owns (1:1.618 ratio)"
-    Account ||--o{ Service : "contains (1:1.618 ratio)"
-    Account ||--o{ Invoice : "receives (1:1.618 ratio)"
-    Invoice ||--o{ Payment : "paid by (1:1 ratio)"
-    Customer ||--o{ SupportTicket : "creates (1:1.618 ratio)"
-    Service ||--o{ SupportTicket : "relates to (1:1 ratio)"
-    Customer ||--o{ Analytics : "tracks metrics"
-    Account ||--o{ Analytics : "measures performance"
-    Service ||--o{ Analytics : "monitors usage"
     
-    %% Enhanced Golden Ratio Styling
-    classDef primaryEntity fill:#FFD700,stroke:#B8860B,stroke-width:4px,color:#000,font-weight:bold
-    classDef coreEntity fill:#1976D2,stroke:#0D47A1,stroke-width:3px,color:#fff,font-weight:bold
-    classDef businessEntity fill:#388E3C,stroke:#1B5E20,stroke-width:2px,color:#fff
-    classDef financialEntity fill:#7B1FA2,stroke:#4A148C,stroke-width:2px,color:#fff
-    classDef supportEntity fill:#FF8F00,stroke:#E65100,stroke-width:2px,color:#fff
-    classDef analyticsEntity fill:#795548,stroke:#3E2723,stroke-width:1px,color:#fff
+
     
     class Customer primaryEntity
     class Account coreEntity
