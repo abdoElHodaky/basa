@@ -381,9 +381,9 @@ flowchart TD
     class A1,A2,A3,A4 core
     class B1,B2,B3 quickwin
     class C1,C2,C3 utility
-
+```
 ## 🎯 Business Value Waterfall Chart
-
+```mermaid
 flowchart LR
     subgraph "💰 BUSINESS VALUE CREATION WATERFALL ($M)"
         A["Current State<br/>$0M<br/>📊 Baseline"]
