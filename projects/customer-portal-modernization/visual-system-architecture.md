@@ -553,115 +553,110 @@ flowchart TD
 ## 🏛️ Deployment Diagram - Infrastructure Architecture
 
 ```mermaid
-graph TB
-    subgraph "🌐 Internet"
-        USERS[👥 Users<br/>Web & Mobile]
-        ADMIN[👨‍💼 Administrators<br/>Management Console]
+flowchart TB
+    subgraph INTERNET["🌐 Internet"]
+        USERS["👥 Users<br/>Web & Mobile"]
+        ADMIN["👨‍💼 Administrators<br/>Management Console"]
     end
-    
-    subgraph "☁️ AWS Cloud Infrastructure (Golden Ratio Layout)"
-        subgraph "🔒 Security Layer (38.2%)"
-            WAF[🛡️ AWS WAF<br/>Web Application Firewall]
-            SHIELD[🛡️ AWS Shield<br/>DDoS Protection]
-            CERT[🔐 AWS Certificate Manager<br/>SSL/TLS Certificates]
+
+    subgraph AWS["☁️ AWS Cloud Infrastructure"]
+        subgraph SECURITY["🔒 Security Layer"]
+            WAF["🛡️ AWS WAF<br/>Web Application Firewall"]
+            SHIELD["🛡️ AWS Shield<br/>DDoS Protection"]
+            CERT["🔐 AWS Certificate Manager<br/>SSL/TLS"]
         end
-        
-        subgraph "⚖️ Load Balancing Layer (61.8%)"
-            ALB[⚖️ Application Load Balancer<br/>Multi-AZ Distribution]
-            CLOUDFRONT[🌍 CloudFront CDN<br/>Global Content Delivery]
+
+        subgraph LOAD_BALANCING["⚖️ Load Balancing Layer"]
+            ALB["⚖️ Application Load Balancer<br/>Multi-AZ"]
+            CLOUDFRONT["🌍 CloudFront CDN<br/>Global Delivery"]
         end
-        
-        subgraph "🖥️ Compute Layer (Primary - 61.8%)"
-            subgraph "🐳 ECS Cluster A (us-east-1a)"
-                WEB1[🖥️ Web App Container<br/>React + Nginx]
-                API1[⚙️ API Services<br/>Node.js Microservices]
+
+        subgraph COMPUTE["🖥️ Compute Layer"]
+            subgraph CLUSTER_A["🐳 ECS Cluster A (us-east-1a)"]
+                WEB1["🖥️ Web App<br/>React + Nginx"]
+                API1["⚙️ API Services<br/>Node.js"]
             end
-            
-            subgraph "🐳 ECS Cluster B (us-east-1b)"
-                WEB2[🖥️ Web App Container<br/>React + Nginx]
-                API2[⚙️ API Services<br/>Node.js Microservices]
+            subgraph CLUSTER_B["🐳 ECS Cluster B (us-east-1b)"]
+                WEB2["🖥️ Web App<br/>React + Nginx"]
+                API2["⚙️ API Services<br/>Node.js"]
             end
-            
-            subgraph "🐳 ECS Cluster C (us-east-1c)"
-                WEB3[🖥️ Web App Container<br/>React + Nginx]
-                API3[⚙️ API Services<br/>Node.js Microservices]
+            subgraph CLUSTER_C["🐳 ECS Cluster C (us-east-1c)"]
+                WEB3["🖥️ Web App<br/>React + Nginx"]
+                API3["⚙️ API Services<br/>Node.js"]
             end
         end
-        
-        subgraph "💾 Data Layer (Secondary - 38.2%)"
-            subgraph "🗄️ Primary Database"
-                RDS_PRIMARY[(🐘 RDS PostgreSQL<br/>Primary Instance)]
-                RDS_REPLICA[(🐘 RDS PostgreSQL<br/>Read Replica)]
+
+        subgraph DATA["💾 Data Layer"]
+            subgraph DATABASE["🗄️ Primary Database"]
+                RDS_PRIMARY["(🐘 RDS PostgreSQL<br/>Primary)"]
+                RDS_REPLICA["(🐘 RDS PostgreSQL<br/>Read Replica)"]
             end
-            
-            subgraph "⚡ Caching Layer"
-                REDIS_PRIMARY[(⚡ ElastiCache Redis<br/>Primary Cluster)]
-                REDIS_REPLICA[(⚡ ElastiCache Redis<br/>Replica Cluster)]
+            subgraph CACHE["⚡ Caching Layer"]
+                REDIS_PRIMARY["(⚡ ElastiCache Redis<br/>Primary)"]
+                REDIS_REPLICA["(⚡ ElastiCache Redis<br/>Replica)"]
             end
-            
-            subgraph "🔍 Search & Analytics"
-                ELASTICSEARCH[(🔍 OpenSearch<br/>Search & Analytics)]
+            subgraph SEARCH["🔍 Search & Analytics"]
+                ELASTICSEARCH["(🔍 OpenSearch<br/>Search & Analytics)"]
             end
-            
-            subgraph "📁 File Storage"
-                S3[(☁️ S3 Bucket<br/>Documents & Media)]
+            subgraph STORAGE["📁 File Storage"]
+                S3["(☁️ S3 Bucket<br/>Documents & Media)"]
             end
         end
-        
-        subgraph "📊 Monitoring & Logging (23.6%)"
-            CLOUDWATCH[📊 CloudWatch<br/>Metrics & Logs]
-            XRAY[🔍 X-Ray<br/>Distributed Tracing]
-            DATADOG[📈 DataDog<br/>APM & Monitoring]
+
+        subgraph MONITORING["📊 Monitoring & Logging"]
+            CLOUDWATCH["📊 CloudWatch<br/>Metrics & Logs"]
+            XRAY["🔍 X-Ray<br/>Distributed Tracing"]
+            DATADOG["📈 DataDog<br/>APM & Monitoring"]
         end
     end
-    
-    subgraph "🔗 External Systems"
-        CRM_EXT[🏢 CRM System<br/>Customer Data]
-        BILLING_EXT[💰 Billing System<br/>Financial Operations]
-        PAYMENT_EXT[💳 Payment Gateways<br/>Stripe, PayPal]
-        SERVICE_EXT[⚙️ Service Management<br/>Provisioning APIs]
+
+    subgraph EXTERNAL["🔗 External Systems"]
+        CRM_EXT["🏢 CRM System<br/>Customer Data"]
+        BILLING_EXT["💰 Billing System<br/>Financial Ops"]
+        PAYMENT_EXT["💳 Payment Gateways<br/>Stripe, PayPal"]
+        SERVICE_EXT["⚙️ Service Management<br/>APIs"]
     end
-    
+
     %% User Connections
     USERS --> CLOUDFRONT
     ADMIN --> CLOUDFRONT
-    
+
     %% Security Flow
     CLOUDFRONT --> WAF
     WAF --> SHIELD
     SHIELD --> ALB
-    
-    %% Load Balancing
+
+    %% Load Balancing to Web Apps
     ALB --> WEB1
     ALB --> WEB2
     ALB --> WEB3
-    
+
     %% Internal Communications
     WEB1 --> API1
     WEB2 --> API2
     WEB3 --> API3
-    
+
     %% Database Connections
     API1 --> RDS_PRIMARY
     API2 --> RDS_PRIMARY
     API3 --> RDS_PRIMARY
     RDS_PRIMARY --> RDS_REPLICA
-    
+
     %% Cache Connections
     API1 --> REDIS_PRIMARY
     API2 --> REDIS_PRIMARY
     API3 --> REDIS_PRIMARY
     REDIS_PRIMARY --> REDIS_REPLICA
-    
-    %% Search & Storage
+
+    %% Search & Storage Connections
     API1 --> ELASTICSEARCH
     API2 --> ELASTICSEARCH
     API3 --> ELASTICSEARCH
     API1 --> S3
     API2 --> S3
     API3 --> S3
-    
-    %% Monitoring
+
+    %% Monitoring Connections
     API1 --> CLOUDWATCH
     API2 --> CLOUDWATCH
     API3 --> CLOUDWATCH
@@ -669,21 +664,21 @@ graph TB
     API2 --> XRAY
     API3 --> XRAY
     CLOUDWATCH --> DATADOG
-    
+
     %% External Integrations
     API1 --> CRM_EXT
     API2 --> BILLING_EXT
     API3 --> PAYMENT_EXT
     API1 --> SERVICE_EXT
-    
-    %% Styling for visual hierarchy
+
+    %% Styling
     classDef users fill:#e8f5e8,stroke:#2e7d32,stroke-width:3px
     classDef security fill:#ffebee,stroke:#c62828,stroke-width:3px
     classDef compute fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
     classDef data fill:#f3e5f5,stroke:#6a1b9a,stroke-width:3px
     classDef monitoring fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
     classDef external fill:#fafafa,stroke:#424242,stroke-width:2px
-    
+
     class USERS,ADMIN users
     class WAF,SHIELD,CERT,ALB,CLOUDFRONT security
     class WEB1,WEB2,WEB3,API1,API2,API3 compute
