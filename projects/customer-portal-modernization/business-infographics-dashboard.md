@@ -296,17 +296,22 @@ flowchart TD
 ## 📊 Risk Assessment Radar Chart
 
 ```mermaid
-radar
-    title 🎯 Project Risk Assessment (Golden Ratio Scaling)
+gantt
+    title 🎯 Project Risk Assessment (Scale 1-5)
+    dateFormat  X
+    axisFormat  %s
     
-    Integration Complexity : 4
-    Performance Targets : 3
-    User Adoption : 3
-    Budget Control : 2
-    Security Compliance : 2
-    Timeline Management : 2
-    Resource Availability : 2
-    Technology Complexity : 3
+    section Technical
+    Integration Complexity : ds, 0, 4
+    Performance Targets    : ds, 0, 3
+    Tech Complexity        : ds, 0, 3
+    
+    section Operational
+    User Adoption          : ds, 0, 3
+    Budget Control         : ds, 0, 2
+    Security Compliance    : ds, 0, 2
+    Timeline Management    : ds, 0, 2
+    Resource Availability  : ds, 0, 2
 ```
 
 ## 🎨 Customer Journey Satisfaction Flow
